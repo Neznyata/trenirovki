@@ -321,7 +321,7 @@ const EX = {
  stretch_chest:{n:'Растяжка груди в дверном проёме',cap:'Предплечье на косяке',sub:'шаг вперёд',why:'Раскрывает грудь и плечи — убирает сутулость.',side:1,st:['Поставь предплечье на дверной косяк, локоть на уровне плеча.','Сделай небольшой шаг вперёд до растяжения в груди.','Держи, плечо опущено.'],tip:['Плечо:','не поднимай к уху.']},
  thread:{n:'«Нить в иголку»',cap:'Скрутка на четвереньках',sub:'рука вверх → под корпус',why:'Возвращает подвижность грудному отделу — основа ровной осанки.',side:1,st:['На четвереньках подними руку вверх, раскрывая грудь.','Затем протяни её под корпусом в другую сторону, опуская плечо.','Задержись внизу, вернись.'],tip:['Таз:','остаётся на месте, крутится только грудной отдел.']},
  stretch_lat:{n:'Растяжка широчайших у дивана',cap:'Грудь вниз',sub:'руки на диване',why:'Растягивает спину и плечи, помогает поднимать руки без прогиба.',st:['Встань на колени перед диваном, ладони на нём.','Отведи таз назад и опусти грудь к полу.','Держи, дыши.'],tip:['Шея:','голова между рук, расслаблена.']},
- chin_tuck:{n:'Подбородок назад',cap:'«Двойной подбородок»',sub:'затылок тянется вверх',why:'Возвращает голову над плечами — главное упражнение против «шеи вперёд».',st:['Сядь или встань у стены, смотри прямо.','Плавно отведи подбородок назад, не опуская голову.','Задержи 5 с, расслабься.'],tip:['Ощущение:','тянется задняя поверхность шеи.']},
+ chin_tuck:{n:'Подбородок назад',cap:'«Двойной подбородок»',sub:'затылок тянется вверх',why:'Тренирует мышцы шеи и положение головы над плечами. Локальное уменьшение жира под подбородком упражнениями не доказано.',st:['Сядь или встань у стены, смотри прямо.','Плавно отведи подбородок назад, не опуская голову.','Задержи 5 с, расслабься.'],tip:['Ощущение:','тянется задняя поверхность шеи.']},
  neck_tilt:{n:'Наклон головы к плечу',cap:'Ухо к плечу',sub:'противоположное плечо вниз',why:'Снимает напряжение в шейно-воротниковой зоне.',side:1,st:['Сядь прямо, опусти плечи.','Наклони голову ухом к плечу.','Противоположную руку тяни вниз к полу.'],tip:['Мягко:','без рывков и боли.']},
  neck_down:{n:'Растяжка задней поверхности шеи',cap:'Подбородок к груди',sub:'руки на затылке без нажима',why:'Расслабляет мышцы задней поверхности шеи и верх спины.',st:['Сядь прямо.','Опусти подбородок к груди.','Можно положить руки на затылок — только их вес, без нажима.'],tip:['Плечи:','опущены и расслаблены.']},
  wall_angel:{n:'«Ангел у стены»',cap:'Руки по стене',sub:'из «W» в «Y»',why:'Включает мышцы между лопатками и раскрывает плечи.',st:['Встань спиной к стене: затылок, лопатки и таз касаются её.','Руки в форме буквы «W», локти у стены.','Медленно скользи руками вверх в «Y» и обратно.'],tip:['Поясница:','не отрывай от стены, рёбра опусти.']},
@@ -430,7 +430,20 @@ const VID={"march":"QilgMPG7OaA","march_high":"psXQCqNsQ_o","circles":"hne3nHGXP
 const ytSearch=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent(YT[x]||(EX[x].n+' техника'));
 const ytUrl=x=>VID[x]?'https://www.youtube.com/watch?v='+VID[x]:ytSearch(x);
 /* ===================== ПРОГРАММА ===================== */
-const NECK = {t:'Шея и осанка',seq:1,note:'Каждый день, 10 минут. Можно отдельно от тренировки.',it:[
+Object.assign(EX, {
+ step_touch:{n:'Степ-тач под музыку',cap:'Шаг и касание',sub:'два счёта на сторону',why:'Развивает выносливость и координацию.',st:['Шагни вправо и коснись пола левой стопой рядом с правой.','Повтори влево. Мягко пружинь коленями и качай руками в такт.']},
+ v_step:{n:'Танцевальный V-шаг',cap:'Шаг буквой V',sub:'четыре счёта',why:'Учит переносить вес и держать ритм.',st:['Правой шагни по диагонали вперёд, затем левой вперёд в другую сторону.','Правой шагни назад в центр, приставь левую. Каждые две четвёрки меняй ведущую ногу.']},
+ fold:{n:'Складка сидя',cap:'Наклон от таза',sub:'колени мягкие',why:'Готовит заднюю поверхность бёдер к гимнастической складке.',st:['Сядь на коврик, вытянув ноги. При необходимости слегка согни колени.','Потянись грудью вперёд до лёгкого натяжения. Руки положи на бёдра или голени.','Дыши спокойно и плавно выпрямись.']},
+ kegel:{n:'Упражнение Кегеля',cap:'Лёжа, колени согнуты',sub:'движение внутреннее',why:'Тренирует контроль сокращения и расслабления мышц тазового дна.',st:['Мягко сожми и подтяни мышцы тазового дна внутрь и вверх. Дыши свободно, расслабь ягодицы.','Удерживай 2 секунды, полностью расслабься на 6 секунд. Повтори 5 раз.','Выполняй вне мочеиспускания. При боли или трудностях с расслаблением пропусти упражнение и обсуди симптомы со специалистом по тазовому дну.']}
+});
+Object.assign(ANIM,{
+ step_touch:{v:'f',k:[{s:1,n:[5,0],a:[10,5]},{n:[24,0],f:[-5,0],a:[40,20],b:[-20,-10]},{s:1,n:[5,0],a:[10,5]},{n:[5,0],f:[-24,0],a:[20,10],b:[-40,-20]}],d:550,hl:'nf'},
+ v_step:{v:'f',k:[{s:1,n:[4,0]},{n:[24,4],f:[-4,0]},{n:[24,4],f:[-24,-4]},{n:[4,0],f:[-24,-4]}],d:550,hl:'nf'},
+ fold:{k:[{r:5,n:[90,80],f:[90,80],a:[65,75],b:[65,75]},{r:35,a:[80,85],b:[80,85]}],hold:900,d:1800,hl:'nf'},
+ kegel:{k:[sp({n:[135,-10],f:[137,-8],a:[115,40],b:[117,42]})],d:1000,hl:'t'}
+});
+Object.assign(VID,{step_touch:'5E7ejPqGh_Y',v_step:'5E7ejPqGh_Y',fold:'x2FFQTttDs8',kegel:'JFJtUtKQCuM'});
+const NECK = {t:'Шея и осанка',seq:1,note:'Ежедневно. Можно отдельно от тренировки.',it:[
  {x:'chin_tuck',k:'r',txt:'10 раз × 5 с',s:60},
  {x:'neck_tilt',k:'h',s:30,side:1},
  {x:'neck_down',k:'h',s:30,n:2},
@@ -439,7 +452,7 @@ const NECK = {t:'Шея и осанка',seq:1,note:'Каждый день, 10 �
  {x:'catcow',k:'r',txt:'10 раз',s:60},
  {x:'stretch_chest',k:'h',s:30,side:1},
  {x:'stretch_hf',k:'h',s:30,side:1},
- {x:'breath',k:'f',s:60}]};
+ ]};
 
 const DAYS = [
  {d:'Пн',t:'A — Ноги и ягодицы + кор',sec:[
@@ -452,14 +465,14 @@ const DAYS = [
  {d:'Вт',t:'B — Спина, руки, осанка',sec:[
   {t:'Разминка',seq:1,it:[{x:'march',k:'f',s:60},{x:'circles',k:'f',s:45},{x:'catcow',k:'r',txt:'10 раз',s:60},{x:'pullapart',k:'r',txt:'15 раз',s:45},{x:'wall_angel',k:'r',txt:'10 раз',s:60},{x:'squat_bw',k:'r',txt:'10 раз',s:45}]},
   {t:'Основная часть',it:[{x:'row_db',k:'s',main:1},{x:'band_pull',k:'s',main:1},{x:'face_apart',k:'s',reps:'15'},{x:'pushup',k:'s',main:1,reps:'8–12'},{x:'press',k:'s'},{x:'latraise',k:'s',acc:1,ss:1},{x:'shrug',k:'s',acc:1,reps:'15'},{x:'curl',k:'s',acc:1,ss:1},{x:'triext',k:'s',acc:1},{x:'ytw',k:'s',acc:1,reps:'по 8 каждой буквы',ss:1},{x:'swimmer',k:'s',acc:1,reps:'10 на сторону'}]},
-  {t:'Финишер',circ:{r:[2,3,3,3,3],w:40,s:20,between:20},it:[{x:'jabcross',k:'c'}]},
+  {t:'Финишер',circ:{r:[2,3,3,3,3],w:40,s:20,between:20},it:[{x:'step_touch',k:'c'}]},
   {t:'Заминка',seq:1,it:[{x:'stretch_lat',k:'h',s:45},{x:'child',k:'f',s:60}]},
   NECK]},
- {d:'Ср',t:'E — Кардио-бокс и барре',sec:[
+ {d:'Ср',t:'E — Танцы и барре',sec:[
   {t:'Разминка',seq:1,it:[{x:'march',k:'f',s:60},{x:'circles',k:'f',s:45},{x:'squat_bw',k:'r',txt:'15 раз',s:60},{x:'step_jack',k:'f',s:60},{x:'knee_elbow',k:'f',s:60}]},
-  {t:'Бокс',circ:{r:[1,2,2,2,2],w:45,s:15,between:60},it:[{x:'jabcross',k:'c'},{x:'hook',k:'c'},{x:'upper',k:'c'},{x:'slip',k:'c'},{x:'knee_strike',k:'c'},{x:'kick_front',k:'c'},{x:'kick_side',k:'c'}]},
+  {t:'Танцевальная связка',note:'Включи музыку. Чередуй два шага без прыжков и утяжелителей в темпе, при котором легко говорить.',circ:{r:[2,3,4,4,3],w:40,s:20,between:60},it:[{x:'step_touch',k:'c'},{x:'v_step',k:'c'}]},
   {t:'Барре у стула',seq:1,it:[{x:'plie',k:'b',t:[45,60,60,60,45]},{x:'plie_calf',k:'b',t:[45,60,60,60,45]},{x:'barre_back',k:'b',t:[45,60,60,60,45],side:1},{x:'barre_side',k:'b',t:[45,60,60,60,45],side:1},{x:'wallsit',k:'b',t:[30,45,60,60,45]},{x:'lunge_pulse',k:'b',t:[30,45,45,45,45],side:1}]},
-  {t:'Свободный бой',seq:1,ph:[3,4],it:[{x:'shadow',k:'f',s:300,txt:'5 мин'}]},
+  {t:'Танцы под музыку',seq:1,ph:[3,4],it:[{x:'v_step',k:'f',s:120,txt:'2 минуты'}]},
   {t:'Заминка',seq:1,it:[{x:'stretch_ham',k:'h',s:45,side:1},{x:'child',k:'f',s:60}]},
   NECK]},
  {d:'Чт',t:'C — Всё тело, жиросжигающий круг',sec:[
@@ -477,10 +490,16 @@ const DAYS = [
   NECK]},
  {d:'Вс',t:'F — Глубокая растяжка',noNeck:1,sec:[
   {t:'Разогрев',seq:1,note:'Растягиваться на холодные мышцы нельзя.',it:[{x:'circles',k:'f',s:45},{x:'march',k:'f',s:60},{x:'squat_bw',k:'r',txt:'15 раз',s:60},{x:'catcow',k:'r',txt:'10 раз',s:60}]},
-  {t:'Растяжка',seq:1,deep:1,it:[{x:'cobra_child',k:'h'},{x:'thread',k:'h',side:1},{x:'stretch_chest',k:'h',side:1},{x:'stretch_ham',k:'h',side:1},{x:'quad_lunge',k:'h',side:1},{x:'fig4',k:'h',side:1},{x:'butterfly',k:'h'},{x:'split',k:'h',side:1},{x:'dislocate',k:'r',txt:'10 раз',s:60},{x:'neck_tilt',k:'h',s:30,side:1},{x:'breath',k:'f',s:60}]}]}
+  {t:'Растяжка',seq:1,deep:1,it:[{x:'cobra_child',k:'h'},{x:'thread',k:'h',side:1},{x:'stretch_chest',k:'h',side:1},{x:'stretch_ham',k:'h',side:1},{x:'quad_lunge',k:'h',side:1},{x:'fig4',k:'h',side:1},{x:'butterfly',k:'h'},{x:'split',k:'h',s:20,n:1,side:1},{x:'dislocate',k:'r',txt:'10 раз',s:60},{x:'neck_tilt',k:'h',s:30,side:1},{x:'fold',k:'h',s:20,n:1}]}]}
 ];
 
 /* ===================== СОСТОЯНИЕ ===================== */
+for (const day of DAYS) {
+  const scheduled=new Set(day.sec.flatMap(section=>section.it.map(item=>item.x)));
+  const daily=[{x:'butterfly',k:'h',s:20},{x:'split',k:'h',s:20,side:1},{x:'fold',k:'h',s:20},{x:'chin_tuck',k:'r',s:45,txt:'5 раз по 5 секунд'}].filter(item=>!scheduled.has(item.x));
+  if(daily.length) day.sec.push({t:'Подготовка к гимнастике',seq:1,note:'После разминки. Устойчивая опора, лёгкое натяжение, без пружин и боли.',it:daily});
+  day.sec.push({t:'Завершение занятия',seq:1,it:[{x:'kegel',k:'r',s:40,txt:'5 раз · 2 с сокращение / 6 с расслабление'}]});
+}
 const KEY='fitPlan.v1';
 function defState(){return {start:null,lv:{},done:{},wt:[],ms:[],goal:null,tests:{},food:{},speed:1,voice:true};}
 let S=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||'null');return x?Object.assign(defState(),x):defState();}catch(e){return defState();}})();
@@ -679,8 +698,19 @@ function dayMinutes(day,ph,dl){
 
 /* ===================== ОТМЕТКИ ===================== */
 const dKey=()=>`${selW}-${selD}`;
-function doneMap(w=selW,d=selD){return S.done[`${w}-${d}`]||{};}
-function setDone(ik,val){const k=dKey();S.done[k]=S.done[k]||{};if(!val)delete S.done[k][ik];else S.done[k][ik]=val;save();}
+function markKey(index,day){
+  const [si,ii]=index.split('-').map(Number),id=DAYS[day].sec[si].it[ii].x;
+  return ['step_touch','v_step','fold','kegel'].includes(id)?index+'-'+id:index;
+}
+function doneMap(w=selW,d=selD){
+  const stored=S.done[w+'-'+d]||{},result={};
+  DAYS[d].sec.forEach((sec,si)=>sec.it.forEach((it,ii)=>{
+    const index=si+'-'+ii;
+    result[index]=stored[markKey(index,d)]||0;
+  }));
+  return result;
+}
+function setDone(ik,val){ik=markKey(ik,selD);const k=dKey();S.done[k]=S.done[k]||{};if(!val)delete S.done[k][ik];else S.done[k][ik]=val;save();}
 function itemTarget(it,ph,dl,sec){if(it.k==='s'||it.k==='t')return specOf(it,ph,dl,sec).sets;return 1;}
 function dayDone(w,d){const ph=phaseOf(w),dl=isDeload(w),dm=doneMap(w,d);const day=DAYS[d];let tot=0,ok=0;day.sec.forEach((sec,si)=>{if(!secVisible(sec,ph))return;sec.it.forEach((it,ii)=>{tot++;if((dm[si+'-'+ii]||0)>=itemTarget(it,ph,dl,sec))ok++;});});return tot>0&&ok===tot;}
 
@@ -712,13 +742,14 @@ function card(it,si,ii,sec,ph,dl){
     const cur=levelOf(it.x,ph),rec=Math.min(PH[ph].lvl,ex.lv.length),L0=ex.lv[cur-1];
     h+=`<div class="lv"><div class="row"><span>Уровень:</span>${ex.lv.map((_,i)=>`<button class="lc${i+1===cur?' on':''}${i+1===rec?' rec':''}" data-x="${it.x}" data-l="${i+1}">${i+1}</button>`).join('')}</div><div>${esc(L0[0])}</div>${L0[1]?`<div class="alt"><b>Нет нужного веса или резинки:</b> ${esc(L0[1])}</div>`:''}<div class="hint">Синяя точка — уровень по плану этой фазы. Все подходы легко и в запасе больше 3 повторов — переходи выше.</div></div>`;
   }
-  h+=`<div class="foot">`;
+  h+=`<div class="foot" style="flex-wrap:wrap">`;
   if(it.k==='s'||it.k==='t'){
     h+=`<div class="dots">${Array.from({length:tgt},(_,i)=>`<button class="dot${i<cnt?' on':''}" data-ik="${ik}" data-n="${i+1}">${i+1}</button>`).join('')}</div>`;
+    h+=`<button class="abtn" data-act="whole" data-si="${si}" data-ii="${ii}" data-ik="${ik}">${done?'Снять отметку':'Выполнено целиком'}</button>`;
     if(it.k==='s')h+=`<button class="abtn pri" data-act="set" data-ik="${ik}" data-si="${si}" data-ii="${ii}">${done?'Готово ✓':'Подход сделан'}</button>`;
     else h+=`<button class="abtn pri" data-act="tset" data-ik="${ik}" data-si="${si}" data-ii="${ii}">${done?'Готово ✓':'▶ '+specOf(it,ph,dl,sec).secs+' с'+(it.side?' × 2':'')}</button>`;
   }else{
-    h+=`<div class="dots"></div><button class="abtn ${done?'ok':''}" data-act="tog" data-ik="${ik}">${done?'Сделано ✓':'Отметить'}</button>`;
+    h+=`<button class="abtn" data-act="single" data-ik="${ik}" data-si="${si}" data-ii="${ii}">▶ Это упражнение</button><div class="dots"></div><button class="abtn ${done?'ok':''}" data-act="tog" data-ik="${ik}">${done?'Сделано ✓':'Отметить'}</button>`;
   }
   return h+`</div></div>`;
 }
@@ -727,24 +758,30 @@ function renderWorkout(){
   let h='';
   if(!S.start||!S.wt.length){h+=`<div class="note"><h3>Начнём: стартовые данные</h3><p class="mut">Заполни один раз. Данные хранятся только на этом телефоне и никуда не отправляются. Вес и цель — обязательно, остальное по желанию (можно взять из умных весов).</p><div class="field"><div class="full"><label>Дата старта (лучше понедельник)</label><input type="date" id="stDate" value="${S.start||iso(monday(new Date(Date.now()+ (todayIdx()===0?0:7-todayIdx())*864e5)))}"></div><div><label>Вес сейчас, кг *</label><input type="text" inputmode="decimal" id="stW"></div><div><label>Цель, кг *</label><input type="text" inputmode="decimal" id="stG" value="${S.goal||''}"></div>${MS.map(([k,n])=>`<div><label>${n}${k==='fat'||k==='mus'?'':', см'}</label><input type="text" inputmode="decimal" id="st_${k}"></div>`).join('')}</div><button class="abtn pri" id="stGo" style="width:100%">Начать программу</button></div>`;}
   h+=`<div class="note"><h3>${esc(day.t)}</h3>`;
-  if(day.rest)h+=`<p>Отдых для мышц. Только шея и осанка — 10 минут.</p>`;
+  if(day.rest)h+=`<p>Отдых для мышц. Лёгкая подвижность и растяжка. Перед растяжкой разогрейся несколько минут.</p>`;
   else{
-    h+=`<p class="mut">Тренировка ~${dayMinutes(day,ph,dl)} мин + 10 мин шея и осанка. Темп: ${esc(PH[ph].tempo)}. Нагрузка: ${esc(PH[ph].rir)}.</p>`;
+    h+=`<p class="mut">Тренировка ~${dayMinutes(day,ph,dl)} мин ${day.sec.includes(NECK)?'+ отдельный блок для шеи':''}. Темп: ${esc(PH[ph].tempo)}. Нагрузка: ${esc(PH[ph].rir)}.</p>`;
     if(dl)h+=`<p><b>Лёгкая неделя:</b> на 1 подход и 1 круг меньше. В конце недели — замеры и тесты (вкладка «Прогресс»).</p>`;
   }
   if(selW===1&&selD===0&&!day.rest)h+=`<p class="mut">Первая неделя: главное — техника. Плохо, головокружение, тошнота — сразу остановись.</p>`;
   h+=`</div>`;
+  h+='<label for="exercisePick">Перейти к упражнению</label><select id="exercisePick" style="width:100%;padding:10px"><option value="">Выбери упражнение</option>';
+  day.sec.forEach((sec,si)=>{
+    if(secVisible(sec,ph)) h+='<optgroup label="'+esc(sec.t)+'">'+sec.it.map((it,ii)=>'<option value="c-'+si+'-'+ii+'">'+esc(EX[it.x].n)+'</option>').join('')+'</optgroup>';
+  });
+  h+='</select>';
   day.sec.forEach((sec,si)=>{
     if(!secVisible(sec,ph))return;
     let mins=0;if(sec.seq||sec.circ)mins=Math.round(seqSteps(sec,ph,dl).reduce((a,b)=>a+b.s,0)/60);
     h+=`<div class="sec"><h2>${esc(sec.t)}${mins?` <span class="m">· ~${mins} мин</span>`:''}</h2>${sec.seq||sec.circ?`<button class="sbtn" data-seq="${si}">▶ Таймер</button>`:''}</div>`;
     if(sec.circ){const c=circInfo(sec,ph,dl);h+=`<div class="circ">${c.r} ${c.r===1?'круг':c.r<5?'круга':'кругов'} подряд: ${c.w} с работа / ${c.s} с отдых${c.r>1?`, между кругами ${c.between>=60?c.between/60+' мин':c.between+' с'}`:''}.</div>`;}
     if(sec.note)h+=`<div class="circ">${esc(sec.note)}</div>`;
-    if(sec.deep)h+=`<div class="circ">Держи ${PH[ph].hold} с${PH[ph].hold<=45?', каждое упражнение 2 раза':''}. Дыши медленно, на выдохе уходи глубже.${ph>=2?' Метод «напряжение — расслабление»: 5 с напрячь мышцу против резинки или пола, расслабить, потянуть глубже.':''}</div>`;
+    if(sec.deep)h+=`<div class="circ">Следуй времени в карточке. Держи комфортную амплитуду и дыши свободно.${ph>=2?' Метод «напряжение — расслабление»: 5 с напрячь мышцу против резинки или пола, расслабить, потянуть глубже.':''}</div>`;
     sec.it.forEach((it,ii)=>h+=card(it,si,ii,sec,ph,dl));
   });
   h+=`<p class="small" style="text-align:center;margin:24px 0">Неделя ${selW} · ${esc(DAYS[selD].d)} · фаза «${esc(PH[ph].n)}»</p>`;
   main.innerHTML=h;
+  $('#exercisePick').onchange=e=>{const card=document.getElementById(e.target.value);if(card){card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:'start'});}e.target.value='';};
   if(!S.start||!S.wt.length){$('#stGo').onclick=()=>{const num=id=>parseFloat(String($(id).value).replace(',','.'));const d=$('#stDate').value,w=num('#stW'),g=num('#stG');if(!d)return alert('Выбери дату старта');if(!(w>30&&w<200))return alert('Введи вес, например 60.5');if(!(g>30&&g<200))return alert('Введи цель по весу, например 55');S.start=d;S.goal=g;const today=todayIso();S.wt=[{d:today,v:w}];const m={d:today};MS.forEach(([k])=>{const v=num('#st_'+k);if(!isNaN(v))m[k]=v;});S.ms=Object.keys(m).length>1?[m]:[];save();selW=weekNow();render();};}
   main.querySelectorAll('.lc').forEach(b=>b.onclick=()=>{S.lv[b.dataset.x]=+b.dataset.l;save();renderWorkout();});
   main.querySelectorAll('.dot').forEach(b=>b.onclick=()=>{const ik=b.dataset.ik,n=+b.dataset.n,cur=doneMap()[ik]||0;setDone(ik,cur===n?n-1:n);renderWorkout();renderWeekbar();});
@@ -756,6 +793,15 @@ function onAct(b){
   const ph=phaseOf(selW),dl=isDeload(selW),ik=b.dataset.ik,cur=doneMap()[ik]||0;
   if(b.dataset.act==='tog'){setDone(ik,cur?0:1);renderWorkout();renderWeekbar();return;}
   const sec=DAYS[selD].sec[+b.dataset.si],it=sec.it[+b.dataset.ii],sp=specOf(it,ph,dl,sec),ex=EX[it.x];
+  if(b.dataset.act==='whole'){setDone(ik,cur>=sp.sets?0:sp.sets);renderWorkout();renderWeekbar();return;}
+  if(b.dataset.act==='single'){
+    const index=+b.dataset.ii,week=selW,day=selD;
+    const steps=seqSteps({...sec,it:[it]},ph,dl).map(step=>({...step,i:index}));
+    startTimer(steps,{si:+b.dataset.si,onEnd:()=>{
+      if(week===selW&&day===selD){setDone(ik,1);renderWorkout();renderWeekbar();}
+    }});
+    return;
+  }
   if(cur>=sp.sets){setDone(ik,0);renderWorkout();renderWeekbar();return;}
   if(b.dataset.act==='set'){
     setDone(ik,cur+1);renderWorkout();renderWeekbar();
@@ -868,7 +914,7 @@ function renderFood(){
   <div class="note"><h3>Правила</h3><ul class="l">
   <li><b>1600 ккал в день.</b> Ниже 1400 не опускаемся. Дефицит создают тренировки.</li>
   <li><b>80 г белка</b> — по 20 г на 4 приёма пищи. Так он лучше усваивается.</li>
-  <li>Если 2 недели вес не снижается — калории не трогаем, добавляем круг в четверг и 5 минут бокса в среду.</li>
+  <li>Если 2 недели вес не снижается — калории не трогаем, оцениваем динамику за несколько недель и восстановление.</li>
   <li>Сон 7–8 часов: при недосыпе аппетит растёт, а мышцы восстанавливаются хуже.</li></ul></div>
   <div class="note"><h3>Где взять 20 г белка (примерно)</h3><div class="tbl"><table>
   <tr><td>Куриная грудка, готовая</td><td class="n">70 г</td></tr><tr><td>Творог 5%</td><td class="n">120 г</td></tr><tr><td>Яйца</td><td class="n">3 шт</td></tr><tr><td>Тунец в собственном соку</td><td class="n">90 г</td></tr><tr><td>Треска или минтай, запечённые</td><td class="n">120 г</td></tr><tr><td>Греческий йогурт</td><td class="n">200 г</td></tr><tr><td>Чечевица варёная</td><td class="n">220 г</td></tr></table></div></div>
@@ -890,9 +936,9 @@ function renderFood(){
 function renderInfo(){
   let h=`<div class="note"><h3>Старт программы</h3><p class="mut">${S.start?`Начало: ${parseD(S.start).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}).replace(/ г.$/,'')}. Сейчас неделя ${weekNow()} из 24.`:'Дата старта ещё не выбрана.'}</p><div class="field"><div><label>Дата старта</label><input type="date" id="iStart" value="${S.start||todayIso()}"></div><div><label>Цель, кг</label><input type="text" inputmode="decimal" id="iGoal" value="${S.goal?String(S.goal).replace('.',','):''}"></div></div><button class="abtn pri" id="iSave" style="width:100%">Сохранить</button>
   <p style="margin-top:12px"><label><input type="checkbox" id="iVoice" ${S.voice?'checked':''} style="width:auto;vertical-align:middle"> Голосовые подсказки в таймере</label></p></div>
-  <div class="note"><h3>Неделя</h3><div class="tbl"><table>${DAYS.map(d=>`<tr><td><b>${d.d}</b></td><td>${esc(d.t)}</td></tr>`).join('')}</table></div><p class="small">Каждый день — 10 минут для шеи и осанки (в воскресенье их заменяет растяжка).</p></div>
+  <div class="note"><h3>Неделя</h3><div class="tbl"><table>${DAYS.map(d=>`<tr><td><b>${d.d}</b></td><td>${esc(d.t)}</td></tr>`).join('')}</table></div><p class="small">Ежедневно — бабочка, подготовка к шпагату, складка и подбородок назад. Первые четыре недели осваивай положения с опорой. Когда движения станут привычными, постепенно увеличивай комфортную амплитуду.</p></div>
   <div class="note"><h3>6 месяцев по фазам</h3><div class="tbl"><table><tr><th>Фаза</th><th>Недели</th><th>Подходы</th><th>Повторы</th><th>Отдых</th><th>Темп</th></tr>${[1,2,3,4,5].map(p=>`<tr><td>${p}. ${PH[p].n}</td><td>${['1–4','5–8','9–12','13–16','17–24'][p-1]}</td><td>${PH[p].sets}${PH[p].main>PH[p].sets?'–'+PH[p].main:''}</td><td>${PH[p].reps}</td><td>${PH[p].rest} с</td><td>${PH[p].tempo}</td></tr>`).join('')}</table></div>
-  <p class="small">Безопасный темп снижения веса — 0,3–0,5 кг в неделю. Недели 4, 8, 12, 16 — лёгкие: на подход меньше, потом замеры и тесты. В фазе 5 круг в четверг и бокс в среду короче — вес держится, сила растёт.</p></div>
+  <p class="small">Безопасный темп снижения веса — 0,3–0,5 кг в неделю. Недели 4, 8, 12, 16 — лёгкие: на подход меньше, потом замеры и тесты. В фазе 5 круг в четверг и танцы в среду короче — вес держится, сила растёт.</p></div>
   <div class="note"><h3>Чем заменить тяжёлые гантели</h3><ul class="l">
   <li><b>Работа одной ногой или рукой</b> — нагрузка ×2: болгарский выпад, румынская тяга и мост на одной ноге, тяга одной рукой с 6 кг.</li>
   <li><b>Резинка + гантели одновременно</b> — встань на сильную резинку и держи концы вместе с гантелями.</li>
@@ -905,7 +951,7 @@ function renderInfo(){
   <li>Головокружение, тошнота, тёмные пятна — стоп. В следующий раз уровень ниже.</li>
   <li>Месячные: в тяжёлые дни — облегчённая версия или только растяжка и шея.</li>
   <li>Последние 2–3 повтора должны идти тяжело, но с правильной техникой. Пульс — такой, чтобы можно было говорить фразами.</li></ul></div>
-  <div class="note warn"><h3>Здоровье</h3><p>Если пульс в покое выше 90 или от нагрузки становится плохо, стоит показаться терапевту: ЭКГ, общий анализ крови, ферритин, ТТГ. Тренироваться это не мешает, но интенсивность пока умеренная.</p></div>
+  <div class="note warn"><h3>Здоровье</h3><p>Если при нагрузке повторяются головокружение, предобморочное состояние или необычная одышка, прекрати занятие и обсуди симптомы с врачом до увеличения нагрузки.</p></div>
   <div class="note"><h3>На чём основана программа</h3><ul class="l small">
   <li>Силовые при дефиците калорий сохраняют мышцы — Cava, Yeat, Mittendorfer, 2017.</li>
   <li>Лёгкий вес растит мышцы, если подход доводить почти до отказа — Schoenfeld и соавт., 2017.</li>
